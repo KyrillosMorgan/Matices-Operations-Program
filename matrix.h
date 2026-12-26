@@ -29,18 +29,18 @@ public:
     Mat = v;
     }
 
-    int getRows const() {
+    int getRows ()const {
         return Mat.size();
     }
 
-    int getColumns const() {
+    int getColumns ()const {
         if (Mat.empty()) {
             return 0;
         }
         return Mat[0].size();
     }
 
-    Complex getElement const (int r, int c) {
+    Complex getElement (int r, int c) const {
         // if i want to call any element in the matrix just call the matrix beside it each position represented by row and coloumn
         return Mat[r][c];
     }
@@ -49,72 +49,7 @@ Matrix addMatrix(const Matrix& other) const;
 Matrix subtractMatrix(const Matrix& other) const;
     Matrix multiplyMatrix(Matrix);
     Matrix transpose() const;
-    Complex determinant();
-    //code for inverseComplex determinant()
-{
-    int rows = getRows();
-    int cols = getColumns();
-
-    if (rows != cols || rows == 0)
-    {
-        throw invalid_argument("ERROR");
-    }
-
-    vector<vector<Complex>> temp = Mat;
-
-    Complex det(1, 0);
-
-    for (int i = 0; i < rows; i++)
-    {
-        int pivot = i;
-        float maxValue = 0;
-
-        for (int j = i; j < rows; j++)
-        {
-            float r = temp[j][i].getReal();
-            float im = temp[j][i].getImag();
-            float value = r * r + im * im;
-
-            if (value > maxValue)
-            {
-                maxValue = value;
-                pivot = j;
-            }
-        }
-
-        if (maxValue < 1e-12f)
-        {
-            return Complex(0, 0);
-        }
-
-        if (pivot != i)
-        {
-            swap(temp[i], temp[pivot]);
-            det = det.multiply(Complex(-1, 0));
-        }
-
-        Complex diagonal = temp[i][i];
-
-        det = det.multiply(diagonal);
-
-        for (int j = i + 1; j < rows; j++)
-        {
-            Complex factor =
-                temp[j][i].divide(diagonal);
-
-            for (int k = i + 1; k < cols; k++)
-            {
-                temp[j][k] = temp[j][k].subtract(
-                    factor.multiply(temp[i][k])
-                );
-            }
-
-            temp[j][i] = Complex(0, 0);
-        }
-    }
-
-    return det;
-}
+    Complex determinant() const;
     Matrix inverse();
     // code for division
     Matrix division(Matrix);
