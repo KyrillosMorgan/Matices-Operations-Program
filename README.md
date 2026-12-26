@@ -47,9 +47,9 @@ The split agreed in the project group on 25 December 2026:
 | Member | Part |
 | --- | --- |
 | Kyrillos Morgan | Parsing (`parse.h`), `main.cpp`, repository setup |
-| David Morcos | Matrix class (`matrix.h`): storage, constructors, getters, transpose |
+| David Morcos | Matrix class (`matrix.h`): storage, constructors, getters |
 | Armia Amir | Complex class (`complex.h`): the number type and its operators |
-| Mark Michel | Input check (`check.h`), and Complex division |
+| Mark Michel | Input check (`check.h`) |
 | Pauline Adel | Matrix addition and subtraction |
 | Melania Milad | Determinant and transpose |
 
