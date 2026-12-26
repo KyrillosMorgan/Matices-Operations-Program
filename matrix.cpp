@@ -174,3 +174,6 @@ Complex determinant() const
 
     return det;
 }
+    Matrix multiplyMatrix(Matrix);
+    Matrix inverse();
+    Matrix division(Matrix);
