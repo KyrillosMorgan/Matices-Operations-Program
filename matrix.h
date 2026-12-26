@@ -24,7 +24,7 @@ public:
             }
         }
     }
-    Matrix(vector<vector<Complex>> v) {
+    Matrix(std::vector<std::vector<Complex>> v) {
     Mat = v;
     }
 
@@ -56,8 +56,8 @@ public:
     int rows = getRows();
     int cols = getColumns();
 
-    vector<vector<Complex>> result(
-        cols, vector<Complex>(rows)
+    std::vector<std::vector<Complex>> result(
+        cols, std::vector<Complex>(rows)
     );
 
     for (int i = 0; i < rows; i++)
