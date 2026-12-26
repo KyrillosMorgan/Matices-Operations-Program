@@ -72,7 +72,71 @@ public:
     return Matrix(result);
 }
     Complex determinant();
-    //code for inverse
+    //code for inverseComplex determinant()
+{
+    int rows = getRows();
+    int cols = getColumns();
+
+    if (rows != cols || rows == 0)
+    {
+        throw invalid_argument("ERROR");
+    }
+
+    vector<vector<Complex>> temp = Mat;
+
+    Complex det(1, 0);
+
+    for (int i = 0; i < rows; i++)
+    {
+        int pivot = i;
+        float maxValue = 0;
+
+        for (int j = i; j < rows; j++)
+        {
+            float r = temp[j][i].getReal();
+            float im = temp[j][i].getImag();
+            float value = r * r + im * im;
+
+            if (value > maxValue)
+            {
+                maxValue = value;
+                pivot = j;
+            }
+        }
+
+        if (maxValue < 1e-12f)
+        {
+            return Complex(0, 0);
+        }
+
+        if (pivot != i)
+        {
+            swap(temp[i], temp[pivot]);
+            det = det.multiply(Complex(-1, 0));
+        }
+
+        Complex diagonal = temp[i][i];
+
+        det = det.multiply(diagonal);
+
+        for (int j = i + 1; j < rows; j++)
+        {
+            Complex factor =
+                temp[j][i].divide(diagonal);
+
+            for (int k = i + 1; k < cols; k++)
+            {
+                temp[j][k] = temp[j][k].subtract(
+                    factor.multiply(temp[i][k])
+                );
+            }
+
+            temp[j][i] = Complex(0, 0);
+        }
+    }
+
+    return det;
+}
     Matrix inverse();
     // code for division
     Matrix division(Matrix);
