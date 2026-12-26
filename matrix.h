@@ -45,32 +45,10 @@ public:
         return Mat[r][c];
     }
 
-    //code for Mat A + Mat B
-    Matrix addMatrix(Matrix);
-    //code for Mat A - Mat B
-    Matrix subtractMatrix(Matrix);
-    //code for Mat A * Mat B
+Matrix addMatrix(const Matrix& other) const;
+Matrix subtractMatrix(const Matrix& other) const;
     Matrix multiplyMatrix(Matrix);
-    //code for transpose operation
-    Matrix transpose()
-{
-    int rows = getRows();
-    int cols = getColumns();
-
-    std::vector<std::vector<Complex>> result(
-        cols, std::vector<Complex>(rows)
-    );
-
-    for (int i = 0; i < rows; i++)
-    {
-        for (int j = 0; j < cols; j++)
-        {
-            result[j][i] = Mat[i][j];
-        }
-    }
-
-    return Matrix(result);
-}
+    Matrix transpose() const;
     Complex determinant();
     //code for inverseComplex determinant()
 {
