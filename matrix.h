@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include "complex.h"
+#include <stdexcept>
 
 class Matrix {
 public:
@@ -28,18 +29,18 @@ public:
     Mat = v;
     }
 
-    int getRows() {
+    int getRows const() {
         return Mat.size();
     }
 
-    int getColumns() {
+    int getColumns const() {
         if (Mat.empty()) {
             return 0;
         }
         return Mat[0].size();
     }
 
-    Complex getElement(int r, int c) {
+    Complex getElement const (int r, int c) {
         // if i want to call any element in the matrix just call the matrix beside it each position represented by row and coloumn
         return Mat[r][c];
     }
