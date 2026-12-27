@@ -8,14 +8,15 @@
 class Matrix {
 public:
     std::vector<std::vector<Complex>> Mat;
+     Matrix(std::vector<std::vector<Complex>> v) {
+    Mat = v;
+    }
 
     // empty 2d vector to store Matrix in it
     Matrix(std::vector<std::vector<std::string>> v) {
         Mat.resize(v.size());
          // Constructors
-     Matrix(std::vector<std::vector<Complex>> v) {
-    Mat = v;
-    }
+
 
         // converting the same number of rows in string to the matrix to have the same number of rows also
         for (std::size_t x = 0; x < v.size(); x++) {
