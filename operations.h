@@ -124,8 +124,47 @@ Complex Matrix::determinant() const
 
     return det;
 }
-    //Matrix multiplyMatrix(Matrix) const;
+   Matrix Matrix::multiplyMatrix(Matrix other) {
+  int r1 = getRows();
+  int c1 = getColumns();
+  int r2 = other.getRows();
+  int c2 = other.getColumns();
+
+
+  if (c1 != r2) {
+    throw std::invalid_argument("Matrix dimensions do not match for multiplication.");
+  }
+
+  std::vector<std::vector<Complex>> resultMat(r1, std::vector<Complex>(c2, Complex(0, 0)));
+
+  for (int i = 0; i < r1; ++i) {
+    for (int j = 0; j < c2; ++j) {
+      Complex sum(0, 0);
+      for (int k = 0; k < c1; ++k) {
+        sum = sum.add(Mat[i][k].multiply(other.Mat[k][j]));
+      }
+      resultMat[i][j] = sum;
+    }
+  }
+
+  return Matrix(resultMat);
+}
     //Matrix inverse() const;
     //Matrix division(Matrix) const;
-    //Matrix power(int n) const;
+Matrix Matrix:: power(int n) const{
+Matrix result(Mat);
+Matrix original(Mat);
+int rows = getRows();
+int cols = getColumns();
+
+if (n < 0 || rows!= cols )
+throw std::invalid_argument("Invalid Input");
+// the power is postive integer, and square Matrix
+for(int i=0; i<n-1; i++){
+
+    result = result.multiplyMatrix(original);
+}
+// matrix ^2 = matrix x matrix ,,, matrix^3 = matrix x matrix x matrix ....
+ return Matrix(result);   
+}
   
