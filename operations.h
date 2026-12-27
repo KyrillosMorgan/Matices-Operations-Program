@@ -124,6 +124,8 @@ Complex Matrix::determinant() const
 
     return det;
 }
-    //Matrix multiplyMatrix(Matrix);
-    //Matrix inverse();
-    //Matrix division(Matrix);
+    //Matrix multiplyMatrix(Matrix) const;
+    //Matrix inverse() const;
+    //Matrix division(Matrix) const;
+    //Matrix power(int n) const;
+  
