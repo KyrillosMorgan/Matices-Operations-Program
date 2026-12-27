@@ -44,13 +44,12 @@ public:
         // if i want to call any element in the matrix just call the matrix beside it each position represented by row and coloumn
         return Mat[r][c];
     }
-
-Matrix addMatrix(const Matrix& other) const;
-Matrix subtractMatrix(const Matrix& other) const;
+    Matrix addMatrix(const Matrix& other) const;
+    Matrix subtractMatrix(const Matrix& other) const;
     Matrix multiplyMatrix(Matrix);
     Matrix transpose() const;
     Complex determinant() const;
-    Matrix inverse();
-    // code for division
-    Matrix division(Matrix);
+    Matrix inverse() const;
+    Matrix division(Matrix) const;
+    Matrix power(int n) const;
 };
