@@ -106,6 +106,6 @@ Not written yet: `operator/` (division), `toString()` (needed by `printM`).
 ## What is still missing
 
 - `Complex::toString()`, which is why the build fails.
-- `Complex::operator/` and `Complex::conjugate()`.
+- `Complex::operator/`.
 - A real body for `CheckInput`.
 - `Matrix::addMatrix`, `subtractMatrix`, `multiplyMatrix`, `determinant`, `inverse` and `division`.
