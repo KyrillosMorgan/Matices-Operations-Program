@@ -3,8 +3,10 @@
 #include <vector>
 #include "complex.h"
 #include "matrix.h"
+#include "operations.h"
 #include "parse.h"
 #include "check.h"
+
 using namespace std;
 int main() {
     while (true) {

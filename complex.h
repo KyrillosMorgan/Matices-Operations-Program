@@ -57,6 +57,12 @@ public:
 
         return Complex(r, i);
     }
+    static Complex toString(Complex c) {
+        string s = to_string(c.real);
+        if (c.imag >= 0) s += "+";
+        s += to_string(c.imag) + "i";
+        return Complex(c.real, c.imag);
+    }
 };
 
 #endif

@@ -37,6 +37,8 @@ Matrix Matrix::subtractMatrix(const Matrix& other) const {
       resultMat[i][j] = getElement(i, j) - other.getElement(i, j);
     }
   }
+  return Matrix(resultMat);
+}
   Matrix Matrix::transpose() const {
     int rows = getRows();
     int cols = getColumns();
@@ -56,59 +58,8 @@ Matrix Matrix::subtractMatrix(const Matrix& other) const {
     return Matrix(result);
 }
 
-  return Matrix(resultMat);
-}
 // Determinant
-Complex Matrix::determinant() const {
-    int n = getRows();
-
-    if (n != getColumns()) {
-        throw std::invalid_argument("Determinant requires a square matrix.");
-    }
-
-    if (n == 1) {
-        return getElement(0, 0);
-    }
-
-    if (n == 2) {
-        return getElement(0, 0) * getElement(1, 1)
-             - getElement(0, 1) * getElement(1, 0);
-    }
-
-    Complex det = Complex::toComplex("0");
-
-    for (int j = 0; j < n; j++) {
-        std::vector<std::vector<Complex>> minor(n - 1,
-            std::vector<Complex>(n - 1));
-
-        for (int i = 1; i < n; i++) {
-            int col = 0;
-
-            for (int k = 0; k < n; k++) {
-                if (k == j) {
-                    continue;
-                }
-
-                minor[i - 1][col] = getElement(i, k);
-                col++;
-            }
-        }
-
-        Matrix minorMatrix(minor);
-
-        Complex term = getElement(0, j) * minorMatrix.determinant();
-
-        if (j % 2 == 0) {
-            det = det + term;
-        }
-        else {
-            det = det - term;
-        }
-    }
-
-    return det;
-}
-Complex determinant() const
+Complex Matrix::determinant() const
     //code for Complex determinant()
 {
     int rows = getRows();
@@ -149,23 +100,22 @@ Complex determinant() const
         if (pivot != i)
         {
             swap(temp[i], temp[pivot]);
-            det = det.multiply(Complex(-1, 0));
+            det = det*Complex(-1, 0);
         }
 
         Complex diagonal = temp[i][i];
 
-        det = det.multiply(diagonal);
+        det = det*diagonal;
 
         for (int j = i + 1; j < rows; j++)
         {
             Complex factor =
-                temp[j][i].divide(diagonal);
+                temp[j][i]/diagonal;
 
             for (int k = i + 1; k < cols; k++)
             {
-                temp[j][k] = temp[j][k].subtract(
-                    factor.multiply(temp[i][k])
-                );
+                temp[j][k] = temp[j][k]-
+                    factor*temp[i][k];
             }
 
             temp[j][i] = Complex(0, 0);
@@ -174,6 +124,6 @@ Complex determinant() const
 
     return det;
 }
-    Matrix multiplyMatrix(Matrix);
-    Matrix inverse();
-    Matrix division(Matrix);
+    //Matrix multiplyMatrix(Matrix);
+    //Matrix inverse();
+    //Matrix division(Matrix);
