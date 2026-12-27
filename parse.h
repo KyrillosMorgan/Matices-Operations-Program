@@ -5,15 +5,46 @@
 #include "matrix.h"
 using namespace std;
 
+string formatFloat(float f) {
+    string s = to_string(f);
+    size_t p = s.find('.');
+    if (p != string::npos) {
+        while (s.back() == '0') s.pop_back();
+        if (s.back() == '.') s.pop_back();
+    }
+    return s;
+}
+
+string toString(Complex c) {
+        string s = "";
+        if (fabs(c.getReal()-0) > 1e-9) s += formatFloat(c.getReal());
+        if (fabs(c.getImag()) > 1e-9 && fabs(c.getReal()) > 1e-9) s += (c.getImag() > 0 ? "+" : "-");
+        if (fabs(c.getImag()) > 1e-9) s += (fabs(c.getImag()-1)>1e-9?formatFloat(fabs(c.getImag())):"")+"i";
+        if (s == "") s = "0";
+        return s;
+    }
+
+int misspace(string s) {
+    char dict[]={'[',']',';',' ','+','-'};
+        for (int n=0;n<s.size();n++) {
+        for (char c:dict) {
+            if (s[n]==c) {
+                if ((n!=0 && s[n-1]==' ')) return n-1;
+                else if ((n!=s.size()-1 && s[n+1]==' ')) return n+1;
+            }
+        }
+        }
+        return -1;
+    }
+
 inline Matrix parse(string input) {
     vector<vector<string>> M={{}};
-    while (input.find("  ")!=string::npos) {
-        input.erase(input.find("  ")+1,1);
+    while (misspace(input)!=-1) {
+        input.erase(misspace(input),1);
     }
     int i=0;
     string e="";
-    for (int n=0; n<input.length();n++) {
-        char c=input[n];
+    for (char c:input) {
         switch(c) {
             case '[':
                 break;
@@ -32,11 +63,12 @@ inline Matrix parse(string input) {
     }
     return M;
 }
+
 inline void printM(Matrix m) {
     cout << '[';
     for (int i=0;i<m.getRows();i++){
         for (int j=0;j<m.getColumns();j++) {
-            cout << m.getElement(i,j).toString();
+            cout << toString(m.getElement(i,j));
             if (j!=m.getColumns()-1) cout << ' ';
         }
         if(i!=m.getRows()-1) cout << ';';

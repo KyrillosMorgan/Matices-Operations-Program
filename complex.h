@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include <cmath>
 using namespace std;
 
 class Complex {
@@ -21,6 +22,10 @@ public:
         return Complex(real + b.real, imag + b.imag);
     }
 
+    friend Complex operator+(float a, const Complex& b) {
+        return Complex(a + b.real, b.imag);
+    }
+
     Complex operator-(Complex b) {
         return Complex(real - b.real, imag - b.imag);
     }
@@ -28,6 +33,17 @@ public:
     Complex operator*(Complex b) {
         return Complex(real * b.real - imag * b.imag,
                        real * b.imag + imag * b.real);
+    }
+
+    friend Complex operator*(float a, const Complex& b) {
+        return Complex(a * b.real, a * b.imag);
+    }
+
+    Complex operator/(Complex b) {
+        Complex conj(b.real, -b.imag);
+        Complex num = (*this) * conj;
+        float denom = b.real * b.real + b.imag * b.imag;
+        return Complex(num.real / denom, num.imag / denom);
     }
 
     float getReal() { return real; }
@@ -57,12 +73,7 @@ public:
 
         return Complex(r, i);
     }
-    static Complex toString(Complex c) {
-        string s = to_string(c.real);
-        if (c.imag >= 0) s += "+";
-        s += to_string(c.imag) + "i";
-        return Complex(c.real, c.imag);
-    }
 };
 
+Complex i(0, 1);
 #endif
