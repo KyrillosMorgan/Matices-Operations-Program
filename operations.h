@@ -6,7 +6,7 @@ Matrix Matrix::addMatrix(const Matrix& other) const {
   int c = getColumns();
 
   if (r != other.getRows() || c != other.getColumns()) {
-    throw std::invalid_argument("Matrix dimensions must be equal for addition.");
+   throw std::domain_error("MATH ERROR");
   }
 
   std::vector<std::vector<Complex>> resultMat(r, std::vector<Complex>(c));
@@ -27,7 +27,7 @@ Matrix Matrix::subtractMatrix(const Matrix& other) const {
   int c = getColumns();
 
   if (r != other.getRows() || c != other.getColumns()) {
-    throw std::invalid_argument("Matrix dimensions must be equal for subtraction.");
+    throw std::domain_error("MATH ERROR");
   }
 
   std::vector<std::vector<Complex>> resultMat(r, std::vector<Complex>(c));
