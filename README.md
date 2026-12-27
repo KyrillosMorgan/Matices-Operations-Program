@@ -71,7 +71,7 @@ Every class, function and method in the code as it stands today.
 - `float getImag()`: returns the imaginary part.
 - `static Complex toComplex(string s)`: turns text such as `3+2i`, `i`, `-1-4i` or `5` into a `Complex`.
 
-Not written yet: `operator/` (division), `toString()` (needed by `printM`), `conjugate()`.
+Not written yet: `operator/` (division), `toString()` (needed by `printM`).
 
 ### `check.h`
 
