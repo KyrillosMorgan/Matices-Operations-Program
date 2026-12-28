@@ -54,7 +54,7 @@ int main() {
                             printM(m1.power(n));
                             break;
                             }
-                    case 8: throw domain_error("INVALID OPERATION"); break;
+                    case 8: throw domain_error("OPERATION ERROR"); break;
                 }
             }
 
@@ -65,7 +65,7 @@ int main() {
         cout << "\n\n";
         }
         catch (const std::exception& e) {
-            cout<<e.what();
+            cout<<"ERROR";
             cout << "\n\n";
         }
     }
