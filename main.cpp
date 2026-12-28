@@ -30,14 +30,14 @@ int main() {
                     case 0: printM(m1.addMatrix(m2)); break;
                     case 1: printM(m1.subtractMatrix(m2)); break;
                     case 2: printM(m1.multiplyMatrix(m2)); break;
-                    //case 3: printM(m1.division(m2)); break;
+                    case 3: printM(m1.division(m2)); break;
                 }
             }
             else {
                 switch(o) {
                     case 4: printM(m1.transpose()); break;
                     case 5: cout << toString(m1.determinant()); break;
-                    //case 6: printM(m1.inverse()); break;
+                    case 6: printM(m1.inverse()); break;
                     case 7: cout << "INVALID OPERATION"; break;
                 }
             }
