@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 #include <cmath>
+#include <sstream>
+#include <iomanip>
 #include "complex.h"
 #include "matrix.h"
 #ifdef hasImaginary
@@ -13,7 +15,9 @@ using namespace std;
 
 string formatFloat(float f) {
     if(f<1e6) f=round(f/EPS)*EPS;
-    string s = to_string(f);
+    ostringstream ss;
+    ss << fixed << setprecision(5) << f;
+    string s = ss.str();
     size_t p = s.find('.');
     if (p != string::npos) {
         while (s.back() == '0') s.pop_back();
