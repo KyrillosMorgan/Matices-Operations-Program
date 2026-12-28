@@ -30,3 +30,4 @@ bool checkInput(string s) {
 int main() {
     cout << checkInput("") << endl;   // put the matrix here
     return 0;
+}
