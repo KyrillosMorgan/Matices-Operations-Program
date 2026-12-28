@@ -235,9 +235,12 @@ Matrix Matrix::inverse() const
 
     return Matrix(identity);
 }
-//Matrix Matrix:: division(Matrix other) const{
-//return Matrix(result);   
-//}
+Matrix :: Matrix division (Matrix other) const{
+
+//Ax B inverse
+return multiplyMatrix(other.inverse());
+
+}
 Matrix Matrix:: power(int n) const{
 Matrix result(Mat);
 Matrix original(Mat);
