@@ -173,12 +173,12 @@ Matrix Matrix::inverse() const
     for(int j = 0; j < cols; j++)
     {
         int pivotIndex = j;
-        double maxValue = 0;
+        float maxValue = 0.0f;
 
         // Find the best pivot
         for(int i = j; i < rows; i++)
         {
-            double value =
+            float value =
                 tempMat.Mat[i][j].getReal() * tempMat.Mat[i][j].getReal() +
                 tempMat.Mat[i][j].getImag() * tempMat.Mat[i][j].getImag();
 
@@ -189,7 +189,7 @@ Matrix Matrix::inverse() const
             }
         }
 
-        if(maxValue < 1e-12)
+        if(maxValue < 1e-12f)
             throw std::domain_error("MATH ERROR");
 
         // Swap rows

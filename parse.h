@@ -4,6 +4,9 @@
 #include <cmath>
 #include "complex.h"
 #include "matrix.h"
+#ifdef hasImaginary
+#undef hasImaginary
+#endif
 using namespace std;
 
 #define EPS 1e-6
@@ -22,10 +25,10 @@ string formatFloat(float f) {
 string toString(Complex c) {
         string s = "";
         bool R=fabs(c.getReal()) > EPS;
-        bool I=fabs(c.getImag()) > EPS;
+        bool hasImaginary =fabs(c.getImag()) > EPS;
         if (R) s += formatFloat(c.getReal());
-        if ((I && R)||(c.getImag() < -EPS)) s += (c.getImag() > 0 ? "+" : "-");
-        if (I) s += (fabs(fabs(c.getImag())-1)>EPS ? formatFloat(fabs(c.getImag())) : "") +"i";
+        if ((hasImaginary && R)||(c.getImag() < -EPS)) s += (c.getImag() > 0 ? "+" : "-");
+        if (hasImaginary) s += (fabs(fabs(c.getImag())-1)>EPS ? formatFloat(fabs(c.getImag())) : "") +"i";
         if (s == "") s = "0";
         return s;
     }
