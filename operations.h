@@ -157,12 +157,6 @@ Matrix Matrix::inverse() const
     if(rows != cols)
         throw invalid_argument("ERROR");
 
-    Complex det = determinant();
-
-    if(det.getReal() * det.getReal() +
-       det.getImag() * det.getImag() < 1e-12f)
-        throw invalid_argument("ERROR");
-
     Matrix tempMat(Mat);
 
     std::vector<std::vector<Complex>> identity(
@@ -179,12 +173,12 @@ Matrix Matrix::inverse() const
     for(int j = 0; j < cols; j++)
     {
         int pivotIndex = j;
-        float maxValue = 0;
+        double maxValue = 0;
 
         // Find the best pivot
         for(int i = j; i < rows; i++)
         {
-            float value =
+            double value =
                 tempMat.Mat[i][j].getReal() * tempMat.Mat[i][j].getReal() +
                 tempMat.Mat[i][j].getImag() * tempMat.Mat[i][j].getImag();
 
@@ -195,8 +189,8 @@ Matrix Matrix::inverse() const
             }
         }
 
-        if(maxValue < 1e-12f)
-           throw std::domain_error("MATH ERROR");
+        if(maxValue < 1e-12)
+            throw std::domain_error("MATH ERROR");
 
         // Swap rows
         if(pivotIndex != j)
