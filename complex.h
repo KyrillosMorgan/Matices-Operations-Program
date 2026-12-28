@@ -106,4 +106,5 @@ public:
     }
 };
 
+const Complex i(0,1);
 #endif
