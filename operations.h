@@ -149,7 +149,92 @@ Complex Matrix::determinant() const
 
   return Matrix(resultMat);
 }
-//Matrix inverse() const;
+Matrix Matrix::inverse() const
+{
+    int rows = getRows();
+    int cols = getColumns();
+
+    if(rows != cols)
+        throw invalid_argument("ERROR");
+
+    Complex det = determinant();
+
+    if(det.getReal() * det.getReal() +
+       det.getImag() * det.getImag() < 1e-12f)
+        throw invalid_argument("ERROR");
+
+    Matrix tempMat(Mat);
+
+    std::vector<std::vector<Complex>> identity(
+        rows, std::vector<Complex>(cols, Complex(0, 0))
+    );
+
+    // Create identity matrix
+    for(int i = 0; i < rows; i++)
+    {
+        identity[i][i] = Complex(1, 0);
+    }
+
+    // Gauss-Jordan elimination
+    for(int j = 0; j < cols; j++)
+    {
+        int pivotIndex = j;
+        float maxValue = 0;
+
+        // Find the best pivot
+        for(int i = j; i < rows; i++)
+        {
+            float value =
+                tempMat.Mat[i][j].getReal() * tempMat.Mat[i][j].getReal() +
+                tempMat.Mat[i][j].getImag() * tempMat.Mat[i][j].getImag();
+
+            if(value > maxValue)
+            {
+                maxValue = value;
+                pivotIndex = i;
+            }
+        }
+
+        if(maxValue < 1e-12f)
+            throw invalid_argument("ERROR");
+
+        // Swap rows
+        if(pivotIndex != j)
+        {
+            std::swap(tempMat.Mat[j], tempMat.Mat[pivotIndex]);
+            std::swap(identity[j], identity[pivotIndex]);
+        }
+
+        // Normalize pivot row
+        pivot = tempMat.Mat[j][j];
+
+        for(int k = 0; k < cols; k++)
+        {
+            tempMat.Mat[j][k] = tempMat.Mat[j][k] / pivot;
+            identity[j][k] = identity[j][k] / pivot;
+        }
+
+        // Eliminate other rows
+        for(int i = 0; i < rows; i++)
+        {
+            if(i == j)
+                continue;
+
+            Complex factor = tempMat.Mat[i][j];
+
+            for(int k = 0; k < cols; k++)
+            {
+                tempMat.Mat[i][k] =
+                    tempMat.Mat[i][k] - factor * tempMat.Mat[j][k];
+
+                identity[i][k] =
+                    identity[i][k] - factor * identity[j][k];
+            }
+        }
+    }
+
+    return Matrix(identity);
+}
 //Matrix Matrix:: division(Matrix other) const{
 //return Matrix(result);   
 //}
