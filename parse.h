@@ -12,7 +12,7 @@ using namespace std;
 #define EPS 1e-5
 
 string formatFloat(float f) {
-    if(f<1e6) f=round(f*1e5)/1e5;
+    if(f<1e6) f=round(f/EPS)*EPS;
     string s = to_string(f);
     size_t p = s.find('.');
     if (p != string::npos) {
