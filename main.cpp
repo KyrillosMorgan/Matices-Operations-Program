@@ -6,11 +6,13 @@
 #include "operations.h"
 #include "parse.h"
 #include "check.h"
+#include <stdexcept>
 
 using namespace std;
 int main() {
     string input;
     while (getline(cin, input)) {
+        try {
         if (CheckInput(input)) {
             Matrix m1=parse(input);
             cin.clear();
@@ -27,7 +29,7 @@ int main() {
                 switch(o) {
                     case 0: printM(m1.addMatrix(m2)); break;
                     case 1: printM(m1.subtractMatrix(m2)); break;
-                    //case 2: printM(m1.multiplyMatrix(m2)); break;
+                    case 2: printM(m1.multiplyMatrix(m2)); break;
                     //case 3: printM(m1.division(m2)); break;
                 }
             }
@@ -44,6 +46,11 @@ int main() {
         else {
             cout << "SYNTAX ERROR";
         }
-        cout << '\n';
+        cout << "\n\n";
+        }
+        catch (const std::exception& e) {
+            cout << e.what();
+            cout << "\n\n";
+        }
     }
 }

@@ -1,11 +1,13 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <cmath>
 #include "complex.h"
 #include "matrix.h"
 using namespace std;
 
 string formatFloat(float f) {
+    if(fabs(f-round(f)) < 1e-9) f=round(f);
     string s = to_string(f);
     size_t p = s.find('.');
     if (p != string::npos) {
@@ -18,14 +20,14 @@ string formatFloat(float f) {
 string toString(Complex c) {
         string s = "";
         if (fabs(c.getReal()-0) > 1e-9) s += formatFloat(c.getReal());
-        if (fabs(c.getImag()) > 1e-9 && fabs(c.getReal()) > 1e-9) s += (c.getImag() > 0 ? "+" : "-");
+        if ((c.getImag() > 0 && fabs(c.getReal()) > 1e-9)||(c.getImag() < 0 )) s += (c.getImag() > 0 ? "+" : "-");
         if (fabs(c.getImag()) > 1e-9) s += (fabs(c.getImag()-1)>1e-9?formatFloat(fabs(c.getImag())):"")+"i";
         if (s == "") s = "0";
         return s;
     }
 
 int misspace(string s) {
-    char dict[]={'[',']',';',' ','+','-'};
+    char dict[]={'[',']',';',' '};
         for (int n=0;n<s.size();n++) {
         for (char c:dict) {
             if (s[n]==c) {

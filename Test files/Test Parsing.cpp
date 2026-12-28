@@ -2,6 +2,7 @@
 #include <iomanip>
 #include <string>
 #include <vector>
+#include "complex.h"
 #include "matrix.h"
 #include "parse.h"
 using namespace std;
@@ -11,6 +12,5 @@ Matrix m={{
     {7,8,9}
 }};
 int main() {
-    setprecision(2);
     printM(m);
 }

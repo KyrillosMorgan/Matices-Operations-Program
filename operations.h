@@ -67,7 +67,7 @@ Complex Matrix::determinant() const
 
     if (rows != cols || rows == 0)
     {
-        throw invalid_argument("ERROR");
+        throw std::domain_error("MATH ERROR");
     }
 
     vector<vector<Complex>> temp = Mat;
@@ -132,7 +132,7 @@ Complex Matrix::determinant() const
 
 
   if (c1 != r2) {
-    throw std::invalid_argument("Matrix dimensions do not match for multiplication.");
+    throw std::domain_error("MATH ERROR");
   }
 
   std::vector<std::vector<Complex>> resultMat(r1, std::vector<Complex>(c2, Complex(0, 0)));
@@ -141,7 +141,7 @@ Complex Matrix::determinant() const
     for (int j = 0; j < c2; ++j) {
       Complex sum(0, 0);
       for (int k = 0; k < c1; ++k) {
-        sum = sum.add(Mat[i][k].multiply(other.Mat[k][j]));
+        sum = sum+Mat[i][k]*other.Mat[k][j];
       }
       resultMat[i][j] = sum;
     }
@@ -149,8 +149,10 @@ Complex Matrix::determinant() const
 
   return Matrix(resultMat);
 }
-    //Matrix inverse() const;
-    //Matrix division(Matrix) const;
+//Matrix inverse() const;
+//Matrix Matrix:: division(Matrix other) const{
+//return Matrix(result);   
+//}
 Matrix Matrix:: power(int n) const{
 Matrix result(Mat);
 Matrix original(Mat);
@@ -158,7 +160,7 @@ int rows = getRows();
 int cols = getColumns();
 
 if (n < 0 || rows!= cols )
-throw std::invalid_argument("Invalid Input");
+throw std::domain_error("MATH ERROR");
 // the power is postive integer, and square Matrix
 for(int i=0; i<n-1; i++){
 

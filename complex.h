@@ -3,13 +3,36 @@
 
 #include <iostream>
 #include <string>
+#include <cstdlib>
 #include <cmath>
+#include <cctype>
 using namespace std;
 
 class Complex {
 
 private:
     float real, imag;
+
+    // true if the whole string is a valid number
+    static bool isNumber(string s, float &value) {
+        char *end;
+        value = strtof(s.c_str(), &end);
+        return !s.empty() && *end == '\0' && isfinite(value);
+    }
+
+    static Complex syntaxError() {
+        cout << "Syntax error" << endl;
+        return Complex();
+    }
+
+    // builds the result, or reports a number that is too big
+    static Complex result(double r, double i) {
+        if (!isfinite((float)r) || !isfinite((float)i)) {
+            cout << "Math error" << endl;
+            return Complex();
+        }
+        return Complex(r, i);
+    }
 
 public:
 
@@ -18,62 +41,68 @@ public:
         imag = i;
     }
 
-    Complex operator+(Complex b) {
-        return Complex(real + b.real, imag + b.imag);
+    friend Complex operator+(Complex a, Complex b) {
+        return result((double)a.real + b.real, (double)a.imag + b.imag);
     }
 
-    friend Complex operator+(float a, const Complex& b) {
-        return Complex(a + b.real, b.imag);
+    friend Complex operator-(Complex a, Complex b) {
+        return result((double)a.real - b.real, (double)a.imag - b.imag);
     }
 
-    Complex operator-(Complex b) {
-        return Complex(real - b.real, imag - b.imag);
+    friend Complex operator*(Complex a, Complex b) {
+        double x = a.real, y = a.imag, u = b.real, v = b.imag;
+        return result(x * u - y * v, x * v + y * u);
     }
 
-    Complex operator*(Complex b) {
-        return Complex(real * b.real - imag * b.imag,
-                       real * b.imag + imag * b.real);
-    }
+    friend Complex operator/(Complex a, Complex b) {
+        double x = a.real, y = a.imag, u = b.real, v = b.imag;
+        double d = u * u + v * v;
 
-    friend Complex operator*(float a, const Complex& b) {
-        return Complex(a * b.real, a * b.imag);
-    }
-
-    Complex operator/(Complex b) {
-        Complex conj(b.real, -b.imag);
-        Complex num = (*this) * conj;
-        float denom = b.real * b.real + b.imag * b.imag;
-        return Complex(num.real / denom, num.imag / denom);
+        if (d == 0) {
+            throw std::domain_error("MATH ERROR");
+            return Complex();
+        }
+        return result((x * u + y * v) / d, (y * u - x * v) / d);
     }
 
     float getReal() { return real; }
     float getImag() { return imag; }
 
-    static Complex toComplex(string s) {
+    static Complex toComplex(string input) {
+
+        string s;
+        for (char c : input)
+            if (!isspace((unsigned char)c)) s += c;   // remove spaces
+
         float r = 0, i = 0;
 
-        if (s.back() != 'i')
-            r = stof(s);
-        else {
-            s.pop_back();
+        if (s.empty())
+            return syntaxError();
 
-            if (s == "" || s == "+") i = 1;
-            else if (s == "-") i = -1;
-            else {
-                size_t p = s.find_first_of("+-", 1);
-
-                if (p == string::npos)
-                    i = stof(s);
-                else {
-                    r = stof(s.substr(0, p));
-                    i = stof(s.substr(p));
-                }
-            }
+        if (s.back() != 'i') {                        // real only
+            if (!isNumber(s, r)) return syntaxError();
+            return Complex(r, 0);
         }
+
+        s.pop_back();                                 // remove 'i'
+
+        // p = where the first number ends
+        char *end;
+        strtof(s.c_str(), &end);
+        size_t p = end - s.c_str();
+
+        if (p > 0 && p < s.size()) {                  // there are two parts
+            if (!isNumber(s.substr(0, p), r) || (s[p] != '+' && s[p] != '-'))
+                return syntaxError();
+            s = s.substr(p);                          // keep imaginary part
+        }
+
+        if (s == "" || s == "+") i = 1;
+        else if (s == "-") i = -1;
+        else if (!isNumber(s, i)) return syntaxError();
 
         return Complex(r, i);
     }
 };
-
-Complex i(0, 1);
+Complex i=Complex(0, 1);
 #endif
