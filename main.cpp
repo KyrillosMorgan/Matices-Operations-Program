@@ -22,7 +22,7 @@ int main() {
     string input;
     while (getline(cin,input)) {
         try {
-        if (CheckInput(input)) {
+        if (checkInput(input)) {
             Matrix m1=parse(input);
             cin.clear();
             getline(cin,input);
