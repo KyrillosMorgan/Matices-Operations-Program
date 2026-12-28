@@ -109,9 +109,9 @@ The split agreed in the project group on 25 December 2026 and completed on 28 De
 | Member | Part | Commits |
 | --- | --- | --- |
 | Kyrillos Morgan | Parsing (`parse.h`), `main.cpp`, repository setup, `Complex` integration, division | 4fcaa12, 6f1a882, 4208df9, 7fca221, 1a54998, 0d52cda |
-| David Morcos | Matrix class (`matrix.h`): storage, constructors, getters; power | 30771da, 3b7f3cf, 6d51b1d, 55cea35, 7093907, 0cd4c77, b005739, 9d29ce4, 3a4c92d, 6d8fbbd, d1668b9 |
+| David Morcos | Matrix class (`matrix.h`): storage, constructors, getters; inverse | 30771da, 3b7f3cf, 6d51b1d, 55cea35, 7093907, 0cd4c77, b005739, 9d29ce4, 3a4c92d, 6d8fbbd, d1668b9 |
 | Armia Amir | Complex class (`complex.h`): the number type and its operators; matrix multiplication | 6f1a882, 7fca221 (committed by Kyrillos) |
-| Mark Michel | Input validation (`check.h`, `check input of matrix.cpp`); inverse | eae2887, 1162d07 |
+| Mark Michel | Input validation (`check.h`, `check input of matrix.cpp`); power | eae2887, 1162d07 |
 | Pauline Adel | Addition and subtraction, size-mismatch errors | 77f25d8 |
 | Melania Milad | Determinant and transpose | 3a23905 (determinant); transpose committed by David (fa2572b) |
 
@@ -119,7 +119,7 @@ Two things worth knowing about that table. The commit column records what GitHub
 
 Transpose was moved to Melania and division was removed from Mark's scope in a group correction on 26 December; this table reflects that correction.
 
-Matrix multiplication, inverse, division and power were unassigned until 28 December, when the leader split them in the group: multiplication to Armia, inverse to Mark, division to Kyrillos, power to David. This table includes that split.
+Matrix multiplication, inverse, division and power were unassigned until 28 December, when the leader split them in the group: multiplication to Armia, inverse to David, division to Kyrillos, power to Mark. This table includes that split.
 
 ## Dictionary
 
