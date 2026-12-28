@@ -124,7 +124,7 @@ Complex Matrix::determinant() const
 
     return det;
 }
-   Matrix Matrix::multiplyMatrix(Matrix other) {
+   Matrix Matrix::multiplyMatrix(Matrix other) const{
   int r1 = getRows();
   int c1 = getColumns();
   int r2 = other.getRows();
@@ -235,7 +235,7 @@ Matrix Matrix::inverse() const
 
     return Matrix(identity);
 }
-Matrix :: Matrix division (Matrix other) const{
+Matrix Matrix::division (Matrix other) const{
 
 //Ax B inverse
 return multiplyMatrix(other.inverse());

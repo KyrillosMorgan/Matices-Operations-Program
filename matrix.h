@@ -48,7 +48,7 @@ public:
     }
     Matrix addMatrix(const Matrix& other) const;
     Matrix subtractMatrix(const Matrix& other) const;
-    Matrix multiplyMatrix(Matrix);
+    Matrix multiplyMatrix(Matrix) const;
     Matrix transpose() const;
     Complex determinant() const;
     Matrix inverse() const;
