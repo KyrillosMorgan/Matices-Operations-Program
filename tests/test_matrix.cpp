@@ -52,23 +52,23 @@ cout << "Columns: " << A.getColumns() << endl;
 
     // Test 1: Real 2x2 Matrix
     cout << "Test 1: Real 2x2 Matrix" << endl;
-    Matrix A = parse("[1 2;3 4]");
-    printM(A.inverse());
+    Matrix C = parse("[1 2;3 4]");
+    printM(C.inverse());
     cout << endl << endl;
 
 
     // Test 2: Complex 3x3 Matrix
     cout << "Test 2: Complex 3x3 Matrix" << endl;
-    Matrix B = parse("[1 i 0;0 1 i;0 0 1]");
-    printM(B.inverse());
+    Matrix D = parse("[1 i 0;0 1 i;0 0 1]");
+    printM(D.inverse());
     cout << endl << endl;
 
 
     // Test 3: Singular Complex Matrix
     cout << "Test 3: Singular Complex Matrix" << endl;
     try {
-        Matrix C = parse("[1+i 2i;2+2i 4i]");
-        printM(C.inverse());
+        Matrix E = parse("[1+i 2i;2+2i 4i]");
+        printM(E.inverse());
     }
     catch (const domain_error& e) {
         cout << e.what();
@@ -79,8 +79,8 @@ cout << "Columns: " << A.getColumns() << endl;
     // Test 4: Non-square Complex Matrix
     cout << "Test 4: Non-square Complex Matrix" << endl;
     try {
-        Matrix D = parse("[1+i 2i 3;4 5-i 6i]");
-        printM(D.inverse());
+        Matrix F = parse("[1+i 2i 3;4 5-i 6i]");
+        printM(F.inverse());
     }
     catch (const invalid_argument& e) {
         cout << e.what();
