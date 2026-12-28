@@ -235,7 +235,7 @@ Matrix Matrix::inverse() const
 
     return Matrix(identity);
 }
-Matrix Matrix::division (Matrix other) const{
+Matrix Matrix::divideMatrix(Matrix other) const{
 
 //Ax B inverse
 return multiplyMatrix(other.inverse());

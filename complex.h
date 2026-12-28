@@ -104,5 +104,5 @@ public:
         return Complex(r, i);
     }
 };
-Complex i=Complex(0, 1);
+const Complex i=Complex(0, 1);
 #endif

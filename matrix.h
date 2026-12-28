@@ -52,6 +52,6 @@ public:
     Matrix transpose() const;
     Complex determinant() const;
     Matrix inverse() const;
-    Matrix division(Matrix) const;
+    Matrix divideMatrix(Matrix) const;
     Matrix power(int n) const;
 };
