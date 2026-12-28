@@ -196,7 +196,7 @@ Matrix Matrix::inverse() const
         }
 
         if(maxValue < 1e-12f)
-            throw invalid_argument("ERROR");
+           throw std::domain_error("MATH ERROR");
 
         // Swap rows
         if(pivotIndex != j)
@@ -206,7 +206,7 @@ Matrix Matrix::inverse() const
         }
 
         // Normalize pivot row
-        pivot = tempMat.Mat[j][j];
+        Complex pivot = tempMat.Mat[j][j];
 
         for(int k = 0; k < cols; k++)
         {
